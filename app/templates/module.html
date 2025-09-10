@@ -1,0 +1,311 @@
+{% extends "base.html" %}
+
+{% block title %}{{ module.title }} - Level {{ level }} - Python AI Tutor v2{% endblock %}
+
+{% block content %}
+<!-- Module Header -->
+<section class="hero is-info">
+    <div class="hero-body">
+        <div class="container">
+            <div class="columns is-vcentered">
+                <div class="column">
+                    <h1 class="title">{{ module.title }}</h1>
+                    <h2 class="subtitle">Level {{ level }} - {{ level_content.title if level_content else 'Getting Started' }}</h2>
+                </div>
+                <div class="column is-narrow">
+                    <div class="buttons">
+                        {% for i in range(4) %}
+                        <a href="{{ url_for('learning.module_view', module_id=module.id, level=i) }}" 
+                           class="button {% if i == level %}is-primary{% elif user_progress and i in user_progress.get('completed_levels', []) %}is-success{% else %}is-light{% endif %}">
+                            Level {{ i }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="columns">
+            <!-- Content Column -->
+            <div class="column is-two-thirds">
+                {% if level_content %}
+                <div class="box">
+                    <div class="content">
+                        <h3 class="title is-4">{{ level_content.title }}</h3>
+                        
+                        <!-- Concept Tags -->
+                        {% if level_content.key_concepts %}
+                        <div class="field is-grouped is-grouped-multiline">
+                            {% for concept in level_content.key_concepts | from_json %}
+                            <div class="control">
+                                <div class="tags has-addons">
+                                    <span class="tag is-info">{{ concept.replace('_', ' ').title() }}</span>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Main Content -->
+                        <div class="content-text">
+                            {{ level_content.content | nl2br }}
+                        </div>
+                        
+                        <!-- Code Example -->
+                        {% if level_content.code_example %}
+                        <div class="code-example-section">
+                            <h4 class="subtitle is-5">
+                                <span class="icon">
+                                    <i class="fas fa-code"></i>
+                                </span>
+                                Example
+                            </h4>
+                            
+                            <div class="field">
+                                <div class="control">
+                                    <pre class="code-example"><code>{{ level_content.code_example }}</code></pre>
+                                </div>
+                            </div>
+                            
+                            {% if level_content.expected_output %}
+                            <div class="notification is-light">
+                                <strong>Output:</strong><br>
+                                <code>{{ level_content.expected_output }}</code>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="field">
+                                <div class="control">
+                                    <button class="button is-info" onclick="runExample('{{ level_content.code_example | e }}')">
+                                        <span class="icon">
+                                            <i class="fas fa-play"></i>
+                                        </span>
+                                        <span>Try This Example</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Explanation -->
+                        {% if level_content.explanation %}
+                        <div class="message is-info">
+                            <div class="message-header">
+                                <p>💡 How It Works</p>
+                            </div>
+                            <div class="message-body">
+                                {{ level_content.explanation | nl2br }}
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Integration Notes -->
+                        {% if level_content.integration_notes %}
+                        <div class="message is-success">
+                            <div class="message-header">
+                                <p>🔗 Building Connections</p>
+                            </div>
+                            <div class="message-body">
+                                {{ level_content.integration_notes | nl2br }}
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                <!-- Challenges Section -->
+                {% if challenges %}
+                <div class="challenges-section">
+                    <h3 class="title is-4">Practice Challenges</h3>
+                    
+                    {% for challenge in challenges %}
+                    <div class="box challenge-box" data-challenge-id="{{ challenge.id }}">
+                        <div class="challenge-header">
+                            <div class="level">
+                                <div class="level-left">
+                                    <div class="level-item">
+                                        <h4 class="title is-5">{{ challenge.title }}</h4>
+                                    </div>
+                                    <div class="level-item">
+                                        <div class="tags">
+                                            {% for concept in challenge.concepts_tested %}
+                                            <span class="tag is-primary is-light">{{ concept.replace('_', ' ').title() }}</span>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="level-right">
+                                    <div class="level-item">
+                                        <span class="tag is-info">
+                                            {{ '★' * challenge.difficulty }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="challenge-prompt">
+                            <p>{{ challenge.prompt | nl2br }}</p>
+                        </div>
+                        
+                        <div class="challenge-workspace">
+                            <div class="field">
+                                <label class="label">Your Code:</label>
+                                <div class="control">
+                                    <textarea class="textarea code-input" 
+                                              placeholder="Write your Python code here..."
+                                              data-challenge-id="{{ challenge.id }}">{{ challenge.starter_code or '' }}</textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="field is-grouped">
+                                <div class="control">
+                                    <button class="button is-primary run-code-btn" data-challenge-id="{{ challenge.id }}">
+                                        <span class="icon">
+                                            <i class="fas fa-play"></i>
+                                        </span>
+                                        <span>Run Code</span>
+                                    </button>
+                                </div>
+                                <div class="control">
+                                    <button class="button is-info hint-btn" data-challenge-id="{{ challenge.id }}" data-hint-number="0">
+                                        <span class="icon">
+                                            <i class="fas fa-lightbulb"></i>
+                                        </span>
+                                        <span>Get Hint</span>
+                                    </button>
+                                </div>
+                                <div class="control">
+                                    <button class="button is-light reset-btn" data-challenge-id="{{ challenge.id }}">
+                                        <span class="icon">
+                                            <i class="fas fa-undo"></i>
+                                        </span>
+                                        <span>Reset</span>
+                                    </button>
+                                </div>
+                                <div class="control">
+                                    <button class="button is-success validate-btn" data-challenge-id="{{ challenge.id }}" style="display: none;">
+                                        <span class="icon">
+                                            <i class="fas fa-check"></i>
+                                        </span>
+                                        <span>Check Answer</span>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Output Area -->
+                            <div class="output-container" style="display: none;">
+                                <div class="field">
+                                    <label class="label">Output:</label>
+                                    <div class="control">
+                                        <pre class="output-content box has-background-black has-text-white"></pre>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Feedback Area -->
+                            <div class="feedback-container" style="display: none;">
+                                <div class="notification feedback-message"></div>
+                            </div>
+                            
+                            <!-- Hint Area -->
+                            <div class="hint-container" style="display: none;">
+                                <div class="message is-info">
+                                    <div class="message-header">
+                                        <p>💡 Hint</p>
+                                    </div>
+                                    <div class="message-body hint-content"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="column is-one-third">
+                <!-- Progress Panel -->
+                <div class="box">
+                    <h4 class="title is-5">Your Progress</h4>
+                    
+                    {% if user_progress %}
+                    <div class="field">
+                        <label class="label is-small">Module Progress</label>
+                        <progress class="progress is-primary" 
+                                  value="{{ user_progress.completed_levels | length }}" 
+                                  max="4">
+                            {{ user_progress.completed_levels | length }}/4
+                        </progress>
+                    </div>
+                    
+                    <div class="content is-small">
+                        <ul>
+                            {% for i in range(4) %}
+                            <li class="{% if i in user_progress.completed_levels %}has-text-success{% elif i == level %}has-text-info{% else %}has-text-grey{% endif %}">
+                                <span class="icon is-small">
+                                    {% if i in user_progress.completed_levels %}
+                                    <i class="fas fa-check-circle"></i>
+                                    {% elif i == level %}
+                                    <i class="fas fa-play-circle"></i>
+                                    {% else %}
+                                    <i class="fas fa-circle"></i>
+                                    {% endif %}
+                                </span>
+                                Level {{ i }}
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Navigation Panel -->
+                <div class="box">
+                    <h4 class="title is-5">Navigation</h4>
+                    
+                    <div class="buttons is-small">
+                        {% if level > 0 %}
+                        <a href="{{ url_for('learning.module_view', module_id=module.id, level=level-1) }}" 
+                           class="button is-light is-fullwidth">
+                            <span class="icon">
+                                <i class="fas fa-arrow-left"></i>
+                            </span>
+                            <span>Previous Level</span>
+                        </a>
+                        {% endif %}
+                        
+                        {% if level < 3 %}
+                        <a href="{{ url_for('learning.module_view', module_id=module.id, level=level+1) }}" 
+                           class="button is-primary is-fullwidth">
+                            <span class="icon">
+                                <i class="fas fa-arrow-right"></i>
+                            </span>
+                            <span>Next Level</span>
+                        </a>
+                        {% endif %}
+                        
+                        <a href="{{ url_for('learning.dashboard') }}" 
+                           class="button is-info is-fullwidth">
+                            <span class="icon">
+                                <i class="fas fa-home"></i>
+                            </span>
+                            <span>Back to Dashboard</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/challenges.js') }}"></script>
+{% endblock %}

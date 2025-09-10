@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Progress - Python AI Tutor v2{% endblock %}
+
+{% block content %}
+<section class="hero is-primary">
+    <div class="hero-body">
+        <div class="container">
+            <h1 class="title">Your Learning Progress</h1>
+            <h2 class="subtitle">Track your Python mastery journey</h2>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Overall Statistics -->
+        <div class="columns">
+            <div class="column">
+                <div class="box has-text-centered">
+                    <span class="icon is-large has-text-success">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </span>
+                    <p class="title is-3">{{ statistics.completed_modules }}</p>
+                    <p class="subtitle">Modules Completed</p>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="box has-text-centered">
+                    <span class="icon is-large has-text-info">
+                        <i class="fas fa-tasks fa-2x"></i>
+                    </span>
+                    <p class="title is-3">{{ statistics.completed_challenges }}</p>
+                    <p class="subtitle">Challenges Solved</p>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="box has-text-centered">
+                    <span class="icon is-large has-text-warning">
+                        <i class="fas fa-percentage fa-2x"></i>
+                    </span>
+                    <p class="title is-3">{{ statistics.completion_rate | round(1) }}%</p>
+                    <p class="subtitle">Completion Rate</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Module Progress Details -->
+        <div class="box">
+            <h2 class="title is-4">Module Progress</h2>
+            
+            {% for module in progress_data.modules %}
+            <div class="module-progress-item">
+                <div class="level">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <strong>{{ module.title }}</strong>
+                        </div>
+                    </div>
+                    <div class="level-right">
+                        <div class="level-item">
+                            {{ module.completed_levels | length }}/4 levels
+                        </div>
+                    </div>
+                </div>
+                
+                <progress class="progress {% if module.completed_levels | length >= 4 %}is-success{% elif module.completed_levels | length >= 2 %}is-warning{% else %}is-info{% endif %}" 
+                          value="{{ module.completed_levels | length }}" 
+                          max="4">
+                    {{ (module.completed_levels | length / 4 * 100) | round }}%
+                </progress>
+                
+                <div class="content is-small">
+                    <p><strong>Time spent:</strong> {{ module.time_spent_minutes }} minutes</p>
+                    {% if module.mastery_score %}
+                    <p><strong>Mastery score:</strong> {{ (module.mastery_score * 100) | round }}%</p>
+                    {% endif %}
+                    {% if module.last_accessed %}
+                    <p><strong>Last accessed:</strong> {{ module.last_accessed }}</p>
+                    {% endif %}
+                </div>
+                
+                <hr>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

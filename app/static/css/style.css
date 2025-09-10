@@ -1,0 +1,302 @@
+/* Python AI Tutor v2 Custom Styles */
+
+/* CSS Variables for theming */
+:root {
+    --color-primary: #3273dc;
+    --color-success: #48c774;
+    --color-warning: #ffdd57;
+    --color-danger: #f14668;
+    --color-dark: #363636;
+    --color-light: #f5f5f5;
+
+    --font-code: 'Monaco', 'Menlo', 'Courier New', monospace;
+    --border-radius: 6px;
+    --transition-speed: 0.3s;
+
+    /* Psychological color choices */
+    --color-encouragement: #00d1b2;
+    --color-achievement: #ff3860;
+}
+
+/* Layout */
+.main-content {
+    min-height: calc(100vh - 200px);
+}
+
+/* Module Cards */
+.module-card {
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    height: 100%;
+}
+
+.module-card:hover:not(.is-disabled) {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.module-card.is-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.module-card.is-disabled * {
+    pointer-events: none;
+}
+
+/* Code Display */
+.code-example {
+    background-color: #2b2b2b;
+    color: #f8f8f2;
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    overflow-x: auto;
+    border: 1px solid #444;
+}
+
+.code-input {
+    font-family: var(--font-code) !important;
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+    min-height: 120px;
+    background-color: #fafafa;
+    border: 2px solid #dbdbdb;
+    transition: border-color var(--transition-speed) ease;
+}
+
+.code-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 0.125em rgba(50, 115, 220, 0.25);
+}
+
+.output-content {
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+/* Challenge Workspace */
+.challenge-box {
+    border-left: 4px solid var(--color-primary);
+    margin-bottom: 2rem;
+}
+
+.challenge-workspace {
+    background-color: #fafafa;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 1rem;
+}
+
+.challenge-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+/* Feedback Styling */
+.feedback-message.is-success {
+    background-color: var(--color-success);
+    color: white;
+}
+
+.feedback-message.is-danger {
+    background-color: var(--color-danger);
+    color: white;
+}
+
+.feedback-message.is-info {
+    background-color: var(--color-encouragement);
+    color: white;
+}
+
+/* Progress Indicators */
+.progress.is-custom-success::-webkit-progress-value {
+    background-color: var(--color-success);
+}
+
+.progress.is-custom-success::-moz-progress-bar {
+    background-color: var(--color-success);
+}
+
+/* Hint Styling */
+.hint-container .message {
+    background-color: #fff8e1;
+    border-left: 4px solid var(--color-warning);
+}
+
+/* Button Enhancements */
+.button {
+    transition: all var(--transition-speed) ease;
+}
+
+.button:hover:not([disabled]) {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.button.is-loading::after {
+    animation: spinAround 500ms infinite linear;
+}
+
+/* Streak Display */
+.streak-display {
+    background: linear-gradient(135deg, var(--color-warning), #ff9800);
+    color: white;
+    border-radius: var(--border-radius);
+    padding: 1rem;
+    text-align: center;
+}
+
+/* Level Navigation */
+.level-nav {
+    background-color: white;
+    border-radius: var(--border-radius);
+    padding: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Content Formatting */
+.content-text {
+    line-height: 1.7;
+    font-size: 1.1rem;
+}
+
+.content-text p {
+    margin-bottom: 1.2rem;
+}
+
+/* Responsive Design */
+@media screen and (max-width: 768px) {
+    .challenge-workspace {
+        padding: 1rem;
+    }
+    
+    .code-input {
+        font-size: 0.8rem !important;
+        min-height: 100px;
+    }
+    
+    .module-card {
+        margin-bottom: 1rem;
+    }
+}
+
+/* Animation Keyframes */
+@keyframes spinAround {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(359deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+/* Success Animations */
+.success-pulse {
+    animation: successPulse 0.6s ease-in-out;
+}
+
+@keyframes successPulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+        background-color: var(--color-success);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* Error Shake Animation */
+.error-shake {
+    animation: errorShake 0.5s ease-in-out;
+}
+
+@keyframes errorShake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    25% {
+        transform: translateX(-5px);
+    }
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+/* Loading States */
+.is-loading-custom {
+    position: relative;
+    pointer-events: none;
+}
+
+.is-loading-custom::after {
+    animation: spinAround 500ms infinite linear;
+    border: 2px solid #dbdbdb;
+    border-radius: 290486px;
+    border-right-color: transparent;
+    border-top-color: transparent;
+    content: "";
+    display: block;
+    height: 1em;
+    position: absolute;
+    right: calc(50% - 0.5em);
+    top: calc(50% - 0.5em);
+    width: 1em;
+    z-index: 1;
+}
+
+/* Progress Module Items */
+.module-progress-item {
+    padding: 1rem 0;
+}
+
+.module-progress-item:last-child hr {
+    display: none;
+}
+
+/* Concept Tags */
+.concept-tag {
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Custom Scrollbar */
+.output-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.output-content::-webkit-scrollbar-track {
+    background: #2b2b2b;
+}
+
+.output-content::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+.output-content::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}

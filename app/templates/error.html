@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Error - Python AI Tutor v2{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="has-text-centered">
+            <span class="icon is-large has-text-danger">
+                <i class="fas fa-exclamation-triangle fa-3x"></i>
+            </span>
+            <h1 class="title">Oops! Something went wrong</h1>
+            <h2 class="subtitle">{{ message or "An unexpected error occurred" }}</h2>
+            
+            <a href="{{ url_for('learning.dashboard') }}" class="button is-primary">
+                <span class="icon">
+                    <i class="fas fa-home"></i>
+                </span>
+                <span>Back to Dashboard</span>
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

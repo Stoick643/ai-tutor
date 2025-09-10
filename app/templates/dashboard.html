@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Python AI Tutor v2{% endblock %}
+
+{% block content %}
+<section class="hero is-light">
+    <div class="hero-body">
+        <div class="container">
+            <div class="columns">
+                <div class="column">
+                    <h1 class="title">
+                        Welcome back, {{ session.username }}! 👋
+                    </h1>
+                    <h2 class="subtitle">
+                        Continue your Python learning journey
+                    </h2>
+                </div>
+                
+                <!-- Streak Display -->
+                {% if streak_data %}
+                <div class="column is-narrow">
+                    <div class="box has-background-warning-light">
+                        <div class="has-text-centered">
+                            <span class="icon is-large has-text-warning">
+                                <i class="fas fa-fire fa-2x"></i>
+                            </span>
+                            <p class="title is-4">{{ streak_data.current_streak or 0 }}</p>
+                            <p class="subtitle is-6">Day Streak</p>
+                            <p class="is-size-7">Longest: {{ streak_data.longest_streak or 0 }} days</p>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="columns is-multiline">
+            {% for module in modules %}
+            <div class="column is-half">
+                <div class="card module-card {% if not module.available %}is-disabled{% endif %}">
+                    <div class="card-content">
+                        <div class="media">
+                            <div class="media-left">
+                                <figure class="image is-48x48">
+                                    <span class="icon is-large {% if module.available %}has-text-primary{% else %}has-text-grey{% endif %}">
+                                        <i class="fas fa-book fa-2x"></i>
+                                    </span>
+                                </figure>
+                            </div>
+                            <div class="media-content">
+                                <p class="title is-4">{{ module.title }}</p>
+                                <p class="subtitle is-6">
+                                    <span class="icon is-small">
+                                        <i class="fas fa-clock"></i>
+                                    </span>
+                                    {{ module.duration_minutes }} minutes
+                                </p>
+                            </div>
+                            <div class="media-right">
+                                <span class="tag is-light">
+                                    {{ '★' * (module.difficulty_level + 1) }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="content">
+                            <p>{{ module.description }}</p>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="field">
+                            <label class="label is-small">Progress</label>
+                            <progress class="progress {% if module.progress_percentage >= 100 %}is-success{% elif module.progress_percentage >= 50 %}is-warning{% else %}is-info{% endif %}" 
+                                      value="{{ module.progress_percentage }}" max="100">
+                                {{ module.progress_percentage }}%
+                            </progress>
+                            <p class="help">{{ module.completed_levels }}/{{ module.total_levels }} levels complete</p>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="has-text-centered">
+                            {% if module.available %}
+                                {% if module.completed_levels == 0 %}
+                                <a href="{{ url_for('learning.module_view', module_id=module.id) }}" 
+                                   class="button is-primary">
+                                    <span class="icon">
+                                        <i class="fas fa-play"></i>
+                                    </span>
+                                    <span>Start Learning</span>
+                                </a>
+                                {% elif module.completed_levels < module.total_levels %}
+                                <a href="{{ url_for('learning.module_view', module_id=module.id) }}" 
+                                   class="button is-info">
+                                    <span class="icon">
+                                        <i class="fas fa-arrow-right"></i>
+                                    </span>
+                                    <span>Continue</span>
+                                </a>
+                                {% else %}
+                                <a href="{{ url_for('learning.module_view', module_id=module.id) }}" 
+                                   class="button is-success">
+                                    <span class="icon">
+                                        <i class="fas fa-check"></i>
+                                    </span>
+                                    <span>Review</span>
+                                </a>
+                                {% endif %}
+                            {% else %}
+                                <button class="button is-light" disabled>
+                                    <span class="icon">
+                                        <i class="fas fa-lock"></i>
+                                    </span>
+                                    <span>Locked</span>
+                                </button>
+                                <p class="help has-text-grey">Complete prerequisites first</p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Quick Stats Section -->
+<section class="section has-background-light">
+    <div class="container">
+        <h2 class="title has-text-centered">Your Learning Journey</h2>
+        
+        <div class="columns">
+            <div class="column has-text-centered">
+                <div class="box">
+                    <span class="icon is-large has-text-success">
+                        <i class="fas fa-tasks fa-2x"></i>
+                    </span>
+                    <p class="title is-4">
+                        {{ modules | selectattr('completed_levels') | map(attribute='completed_levels') | sum }}
+                    </p>
+                    <p class="subtitle is-6">Levels Completed</p>
+                </div>
+            </div>
+            
+            <div class="column has-text-centered">
+                <div class="box">
+                    <span class="icon is-large has-text-info">
+                        <i class="fas fa-graduation-cap fa-2x"></i>
+                    </span>
+                    <p class="title is-4">
+                        {{ modules | selectattr('completed_levels', 'equalto', 4) | list | length }}
+                    </p>
+                    <p class="subtitle is-6">Modules Mastered</p>
+                </div>
+            </div>
+            
+            <div class="column has-text-centered">
+                <div class="box">
+                    <span class="icon is-large has-text-warning">
+                        <i class="fas fa-trophy fa-2x"></i>
+                    </span>
+                    <p class="title is-4">
+                        {% set total_progress = modules | map(attribute='progress_percentage') | sum %}
+                        {% if modules | length > 0 %}
+                            {{ (total_progress / (modules | length)) | round(1) }}%
+                        {% else %}
+                            0%
+                        {% endif %}
+                    </p>
+                    <p class="subtitle is-6">Overall Progress</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Add hover effects and animations
+    document.addEventListener('DOMContentLoaded', () => {
+        const moduleCards = document.querySelectorAll('.module-card:not(.is-disabled)');
+        
+        moduleCards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-5px)';
+                card.style.transition = 'transform 0.3s ease';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    });
+</script>
+{% endblock %}

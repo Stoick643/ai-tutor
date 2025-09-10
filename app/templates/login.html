@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Python AI Tutor v2{% endblock %}
+
+{% block content %}
+<section class="hero is-primary is-medium">
+    <div class="hero-body">
+        <div class="container has-text-centered">
+            <h1 class="title is-1">
+                🐍 Welcome to Python AI Tutor v2
+            </h1>
+            <h2 class="subtitle is-3">
+                Learn Python with spiral learning methodology
+            </h2>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="columns is-centered">
+            <div class="column is-half">
+                <div class="box">
+                    <form method="POST" action="{{ url_for('learning.login') }}">
+                        <div class="field">
+                            <label class="label">Username</label>
+                            <div class="control has-icons-left">
+                                <input class="input is-large" type="text" name="username" placeholder="Choose a username" required>
+                                <span class="icon is-left">
+                                    <i class="fas fa-user"></i>
+                                </span>
+                            </div>
+                            <p class="help">
+                                Don't have an account? Just enter a username and we'll create one for you!
+                            </p>
+                        </div>
+
+                        {% if error %}
+                        <div class="notification is-danger">
+                            <button class="delete"></button>
+                            {{ error }}
+                        </div>
+                        {% endif %}
+
+                        <div class="field">
+                            <div class="control">
+                                <button class="button is-primary is-large is-fullwidth" type="submit">
+                                    <span class="icon">
+                                        <i class="fas fa-rocket"></i>
+                                    </span>
+                                    <span>Start Learning Python!</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Learning Benefits -->
+                <div class="content has-text-centered">
+                    <h3 class="title is-4">Why Choose Our Approach?</h3>
+                    
+                    <div class="columns">
+                        <div class="column">
+                            <div class="box has-text-centered">
+                                <span class="icon is-large has-text-success">
+                                    <i class="fas fa-sync-alt fa-2x"></i>
+                                </span>
+                                <h4 class="title is-5">Spiral Learning</h4>
+                                <p>Learn concepts together as they're used in real programming, not in isolation.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="column">
+                            <div class="box has-text-centered">
+                                <span class="icon is-large has-text-info">
+                                    <i class="fas fa-brain fa-2x"></i>
+                                </span>
+                                <h4 class="title is-5">Psychological Principles</h4>
+                                <p>Built on Self-Determination Theory and growth mindset research.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="column">
+                            <div class="box has-text-centered">
+                                <span class="icon is-large has-text-warning">
+                                    <i class="fas fa-code fa-2x"></i>
+                                </span>
+                                <h4 class="title is-5">Hands-on Practice</h4>
+                                <p>Run Python code directly in your browser with immediate feedback.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Close notification
+    document.addEventListener('DOMContentLoaded', () => {
+        (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+            const $notification = $delete.parentNode;
+            $delete.addEventListener('click', () => {
+                $notification.parentNode.removeChild($notification);
+            });
+        });
+    });
+</script>
+{% endblock %}

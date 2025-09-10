@@ -1,0 +1,240 @@
+{
+  "module": {
+    "id": "module0",
+    "title": "Hello Python",
+    "description": "Your first interaction with Python - learn print functions and basic syntax",
+    "duration_minutes": 15,
+    "difficulty_level": 0,
+    "prerequisites": []
+  },
+  "content": [
+    {
+      "level": 0,
+      "content_type": "concept",
+      "title": "Your First Python Program",
+      "content": "Welcome to Python! Let's start with the most fundamental concept in programming - telling the computer to display text. In Python, we use the `print()` function to show text on the screen.\n\nThe `print()` function is like Python's way of talking to you. Whatever you put inside the parentheses will be displayed exactly as you write it.",
+      "code_example": "print(\"Hello World\")",
+      "expected_output": "Hello World",
+      "explanation": "The `print()` function takes whatever is inside the parentheses and displays it. The quotes tell Python that this is text (called a 'string' in programming).",
+      "key_concepts": ["print_function", "strings", "basic_syntax"],
+      "integration_notes": "This is your foundation - every Python program can communicate with you through print statements."
+    },
+    {
+      "level": 1,
+      "content_type": "concept", 
+      "title": "Variables Meet Print",
+      "content": "Now let's combine two powerful concepts: storing information in variables and displaying it with print. A variable is like a labeled box where you can store information to use later.\n\nYou can store text in a variable and then print it. This makes your programs more flexible!",
+      "code_example": "name = \"World\"\nprint(\"Hello\", name)",
+      "expected_output": "Hello World",
+      "explanation": "Here we store 'World' in a variable called 'name', then use it in our print statement. Notice how print can display multiple things separated by commas.",
+      "key_concepts": ["variables", "print_function", "variable_usage"],
+      "integration_notes": "Variables and print work together - you store information in variables and display it with print. This combination is used constantly in real programming."
+    },
+    {
+      "level": 2,
+      "content_type": "concept",
+      "title": "Combining Text (String Concatenation)",
+      "content": "Python lets you combine pieces of text together using the `+` operator. This is called 'concatenation' - a fancy word for 'joining together'.\n\nThis gives you precise control over how your text appears when printed.",
+      "code_example": "first = \"Hello\"\nsecond = \"World\"\nresult = first + \" \" + second\nprint(result)",
+      "expected_output": "Hello World",
+      "explanation": "We're joining three pieces: 'Hello', a space ' ', and 'World'. The + operator glues them together into one piece of text that we store in 'result'.",
+      "key_concepts": ["string_concatenation", "variables", "print_function"],
+      "integration_notes": "String concatenation builds on variables and print - you store pieces in variables, combine them, then display the result."
+    },
+    {
+      "level": 3,
+      "content_type": "concept",
+      "title": "Modern Python String Formatting",
+      "content": "Python has a modern, elegant way to include variables inside text using f-strings (formatted strings). You just put an `f` before the quotes and use curly braces `{}` around variable names.\n\nThis is the preferred way to format strings in modern Python!",
+      "code_example": "name = \"World\"\nmessage = f\"Hello {name}!\"\nprint(message)",
+      "expected_output": "Hello World!",
+      "explanation": "The `f` makes it a formatted string, and `{name}` gets replaced with the value stored in the name variable. Much cleaner than concatenation!",
+      "key_concepts": ["f_strings", "string_formatting", "variables", "print_function"],
+      "integration_notes": "F-strings are the modern evolution of combining variables and text - they build on everything you've learned but make it more readable and powerful."
+    }
+  ],
+  "challenges": [
+    {
+      "id": "challenge_0_1",
+      "module_id": "module0", 
+      "level": 0,
+      "sequence_order": 1,
+      "title": "Your First Program",
+      "prompt": "Write a program that prints 'Hello Python!' to the screen. Use the print() function exactly as shown in the example.",
+      "starter_code": "# Write your code here\n",
+      "solution": "print(\"Hello Python!\")",
+      "hints": [
+        "Use the print() function",
+        "Put your text inside quotes",
+        "Don't forget the parentheses around the quotes"
+      ],
+      "difficulty": 1,
+      "concepts_tested": ["print_function", "basic_syntax"],
+      "validation_type": "output_match",
+      "validation_rules": {"expected_output": "Hello Python!"},
+      "time_estimate_minutes": 3,
+      "success_message": "🎉 Fantastic! You've written your first Python program! You just told the computer exactly what to do, and it obeyed. That's the magic of programming!",
+      "common_mistakes": [
+        {
+          "error": "Missing quotes",
+          "explanation": "Python needs quotes around text to know it's a string"
+        },
+        {
+          "error": "Missing parentheses", 
+          "explanation": "The print function needs parentheses to work properly"
+        }
+      ]
+    },
+    {
+      "id": "challenge_0_2",
+      "module_id": "module0",
+      "level": 0,
+      "sequence_order": 2, 
+      "title": "Print Your Name",
+      "prompt": "Create a program that prints your name. Replace 'Your Name' with your actual name in quotes.",
+      "starter_code": "# Print your name here\n",
+      "solution": "print(\"Your Name\")",
+      "hints": [
+        "Use print() with your name in quotes",
+        "Replace the example with your actual name",
+        "Any name will work for this exercise"
+      ],
+      "difficulty": 1,
+      "concepts_tested": ["print_function", "strings"],
+      "validation_type": "pattern_match",
+      "validation_rules": {"pattern": "print\\(.+\\)"},
+      "time_estimate_minutes": 2,
+      "success_message": "⭐ Perfect! You personalized your first program. Programming is about making the computer work for YOU!",
+      "common_mistakes": []
+    },
+    {
+      "id": "challenge_1_1", 
+      "module_id": "module0",
+      "level": 1,
+      "sequence_order": 1,
+      "title": "Store and Display",
+      "prompt": "Create a variable called 'greeting' that stores the text 'Good morning', then print both the greeting and your name separated by a comma.",
+      "starter_code": "# Create your variable here\n# Then print it with your name\n",
+      "solution": "greeting = \"Good morning\"\nprint(greeting, \"Alex\")",
+      "hints": [
+        "First create: greeting = \"Good morning\"",
+        "Then use: print(greeting, \"YourName\")",
+        "Print can display multiple things separated by commas"
+      ],
+      "difficulty": 2,
+      "concepts_tested": ["variables", "print_function", "variable_usage"],
+      "validation_type": "pattern_match", 
+      "validation_rules": {"pattern": "greeting\\s*=.*print\\(.*greeting"},
+      "time_estimate_minutes": 4,
+      "success_message": "💪 Excellent! You're thinking like a programmer now - storing information in variables and using it later. This is a fundamental skill!",
+      "common_mistakes": [
+        {
+          "error": "Not using the variable in print",
+          "explanation": "Make sure to use the variable name 'greeting' inside your print statement"
+        }
+      ]
+    },
+    {
+      "id": "challenge_1_2",
+      "module_id": "module0",
+      "level": 1,
+      "sequence_order": 2,
+      "title": "Multiple Variables",
+      "prompt": "Create two variables: 'first_word' with the value 'Python' and 'second_word' with 'rocks'. Print them together with a space between them.",
+      "starter_code": "# Create two variables\n# Print them together\n",
+      "solution": "first_word = \"Python\"\nsecond_word = \"rocks\"\nprint(first_word, second_word)",
+      "hints": [
+        "Create first_word = \"Python\"",
+        "Create second_word = \"rocks\"", 
+        "Use print(first_word, second_word) to display both"
+      ],
+      "difficulty": 2,
+      "concepts_tested": ["variables", "print_function", "multiple_variables"],
+      "validation_type": "output_match",
+      "validation_rules": {"expected_output": "Python rocks"},
+      "time_estimate_minutes": 5,
+      "success_message": "🚀 Outstanding! You're managing multiple pieces of information and combining them. This is exactly how real programs handle data!",
+      "common_mistakes": []
+    },
+    {
+      "id": "challenge_2_1",
+      "module_id": "module0", 
+      "level": 2,
+      "sequence_order": 1,
+      "title": "Join the Pieces",
+      "prompt": "Create three variables: 'start' with 'Learning', 'middle' with 'Python', and 'end' with 'is fun!'. Use the + operator to combine them with spaces and print the result.",
+      "starter_code": "# Create three variables\n# Combine them with + and spaces\n# Print the result\n",
+      "solution": "start = \"Learning\"\nmiddle = \"Python\" \nend = \"is fun!\"\nresult = start + \" \" + middle + \" \" + end\nprint(result)",
+      "hints": [
+        "Create your three variables first",
+        "Use + to join them: start + \" \" + middle + \" \" + end",
+        "Don't forget the spaces: \" \" between each word"
+      ],
+      "difficulty": 3,
+      "concepts_tested": ["variables", "string_concatenation", "print_function"],
+      "validation_type": "output_match",
+      "validation_rules": {"expected_output": "Learning Python is fun!"},
+      "time_estimate_minutes": 6,
+      "success_message": "🎯 Brilliant! You're controlling exactly how text appears by building it piece by piece. This precise control is what makes programming so powerful!",
+      "common_mistakes": [
+        {
+          "error": "Forgetting spaces",
+          "explanation": "Remember to add \" \" between words or they'll run together"
+        }
+      ]
+    },
+    {
+      "id": "challenge_3_1",
+      "module_id": "module0",
+      "level": 3, 
+      "sequence_order": 1,
+      "title": "Modern String Magic",
+      "prompt": "Create a variable 'language' with the value 'Python' and another variable 'feeling' with 'awesome'. Use an f-string to print 'Learning Python is awesome!'",
+      "starter_code": "# Create your variables\n# Use an f-string to combine them\n",
+      "solution": "language = \"Python\"\nfeeling = \"awesome\"\nprint(f\"Learning {language} is {feeling}!\")",
+      "hints": [
+        "Create language = \"Python\" and feeling = \"awesome\"",
+        "Use f\"Learning {language} is {feeling}!\"",
+        "Put f before the quotes and use {} around variable names"
+      ],
+      "difficulty": 3,
+      "concepts_tested": ["f_strings", "variables", "string_formatting"],
+      "validation_type": "output_match",
+      "validation_rules": {"expected_output": "Learning Python is awesome!"},
+      "time_estimate_minutes": 7,
+      "success_message": "🌟 Incredible! You've mastered modern Python string formatting! F-strings are what professional Python developers use every day. You're already writing code like a pro!",
+      "common_mistakes": [
+        {
+          "error": "Forgetting the f before quotes",
+          "explanation": "F-strings need the f prefix: f\"text with {variables}\""
+        },
+        {
+          "error": "Using wrong brackets",
+          "explanation": "Use curly braces {} around variable names in f-strings"
+        }
+      ]
+    },
+    {
+      "id": "challenge_3_2",
+      "module_id": "module0",
+      "level": 3,
+      "sequence_order": 2,
+      "title": "Personal Introduction",
+      "prompt": "Create an f-string program that introduces you. Create variables for your name, age, and favorite color, then print: 'Hi, I'm [name], I'm [age] years old, and my favorite color is [color].'",
+      "starter_code": "# Create variables for name, age, and favorite color\n# Use an f-string to introduce yourself\n",
+      "solution": "name = \"Alex\"\nage = \"25\"\ncolor = \"blue\"\nprint(f\"Hi, I'm {name}, I'm {age} years old, and my favorite color is {color}.\")",
+      "hints": [
+        "Create three variables: name, age, and color",
+        "Use an f-string: f\"Hi, I'm {name}, I'm {age} years old, and my favorite color is {color}.\"",
+        "Put your variable names inside {} in the f-string"
+      ],
+      "difficulty": 3,
+      "concepts_tested": ["f_strings", "multiple_variables", "string_formatting"],
+      "validation_type": "pattern_match",
+      "validation_rules": {"pattern": "f\".*\\{.*\\}.*\\{.*\\}.*\\{.*\\}"},
+      "time_estimate_minutes": 8,
+      "success_message": "🎉 Amazing! You've created a personalized introduction using variables and f-strings. This is exactly how real applications build dynamic, personalized messages for users. You're thinking like a professional developer!",
+      "common_mistakes": []
+    }
+  ]
+}
